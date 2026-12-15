@@ -1,0 +1,62 @@
+/* ============================================================
+   SECTION 02 — INTRODUCTION
+   Asymmetric editorial layout.
+   ============================================================ */
+
+.intro { background: var(--bg-0); }
+
+.intro-inner {
+  max-width: 1680px;
+  margin-inline: auto;
+  padding: clamp(72px, 11vh, 140px) var(--page-pad-x) clamp(80px, 12vh, 150px);
+}
+
+.intro-index { margin-bottom: clamp(40px, 7vh, 90px); }
+
+/* Asymmetric grid — headline left, body right and lower */
+.intro-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--grid-gap);
+  align-items: start;
+}
+
+.intro-headline {
+  grid-column: 1 / span 8;
+  margin: 0;
+  font-size: clamp(34px, 5.6vw, 78px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+.intro-headline [data-reveal-line] { display: block; }
+.intro-headline [data-reveal-line] > * { will-change: transform; }
+
+.intro-body {
+  grid-column: 9 / span 4;
+  margin-top: clamp(20px, 4vh, 56px);
+}
+
+.intro-body p {
+  margin: 0 0 28px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--text-1);
+}
+
+.intro-meta {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  margin-top: 8px;
+}
+
+/* ---------- Mobile composition ---------- */
+
+@media (max-width: 960px) {
+  .intro-grid { grid-template-columns: 1fr; }
+  .intro-headline { grid-column: 1 / -1; font-size: clamp(30px, 8.5vw, 48px); }
+  .intro-body { grid-column: 1 / -1; margin-top: 32px; max-width: 640px; }
+}

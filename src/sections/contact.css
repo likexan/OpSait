@@ -1,0 +1,72 @@
+/* ============================================================
+   SECTION 07 — CONTACT
+   Two real channels, magnetic primary CTA. Nothing else.
+   ============================================================ */
+
+.contact { background: var(--bg-0); }
+
+.contact-inner {
+  max-width: 1680px;
+  margin-inline: auto;
+  padding: clamp(72px, 10vh, 130px) var(--page-pad-x) clamp(90px, 12vh, 150px);
+}
+
+.contact-statement {
+  margin: clamp(40px, 6vh, 80px) 0;
+  font-size: clamp(40px, 7.4vw, 108px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+
+.contact-statement [data-reveal-line] { display: block; }
+.contact-statement [data-reveal-line] > * { will-change: transform; }
+
+/* ---------- Channels ---------- */
+
+.contact-channels {
+  display: flex;
+  align-items: stretch;
+  gap: var(--grid-gap);
+  margin-top: clamp(40px, 6vh, 72px);
+  flex-wrap: wrap;
+}
+
+.contact-channel {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border: 1px solid var(--line-mid);
+  padding: clamp(20px, 3vh, 30px) clamp(24px, 3.5vw, 40px);
+  transition: background var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.contact-channel:hover {
+  background: var(--bg-2);
+  border-color: var(--line-strong);
+}
+
+.contact-primary {
+  border-color: var(--accent-dim);
+  background: rgba(159, 176, 199, 0.04);
+}
+
+.contact-channel-label { color: var(--text-3); }
+
+.contact-channel-value {
+  font-size: clamp(20px, 2.6vw, 30px);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.contact-arrow { color: var(--text-2); transition: transform var(--dur-fast) ease, color var(--dur-fast) ease; }
+
+.contact-channel:hover .contact-arrow { transform: translateX(6px); color: var(--accent); }
+
+.contact-note { margin-top: clamp(32px, 5vh, 56px); color: var(--text-2); }
+
+/* ---------- Mobile composition ---------- */
+
+@media (max-width: 700px) {
+  .contact-channels { flex-direction: column; align-items: stretch; }
+}

@@ -1,0 +1,99 @@
+/* ============================================================
+   SECTION 05 — DIGITAL EXPERIMENTS
+   Canvas stage with mode controls and a HUD readout.
+   ============================================================ */
+
+.experiments { background: var(--bg-1); }
+
+.exp-inner {
+  max-width: 1680px;
+  margin-inline: auto;
+  padding: clamp(72px, 10vh, 130px) var(--page-pad-x) clamp(90px, 12vh, 150px);
+}
+
+.exp-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(36px, 6vh, 72px);
+  flex-wrap: wrap;
+}
+
+.exp-title {
+  margin: 0;
+  font-size: clamp(36px, 6vw, 80px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.exp-lede {
+  max-width: 42ch;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+/* ---------- Stage ---------- */
+
+.exp-stage {
+  position: relative;
+  border: 1px solid var(--line-mid);
+  background: var(--bg-0);
+  overflow: hidden;
+}
+
+.exp-canvas {
+  display: block;
+  width: 100%;
+  height: clamp(320px, 46vh, 520px);
+  touch-action: none;
+}
+
+/* ---------- Controls ---------- */
+
+.exp-controls {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  display: flex;
+  gap: 8px;
+  z-index: 2;
+}
+
+.exp-mode-btn {
+  border: 1px solid var(--line-mid);
+  background: rgba(7, 7, 8, 0.6);
+  backdrop-filter: blur(4px);
+  padding: 7px 14px;
+  color: var(--text-2);
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.exp-mode-btn:hover { color: var(--text-0); }
+
+.exp-mode-btn.is-active {
+  background: var(--bg-3);
+  border-color: var(--accent-dim);
+  color: var(--accent);
+}
+
+/* ---------- HUD ---------- */
+
+.exp-hud {
+  position: absolute;
+  bottom: 16px;
+  right: 18px;
+  z-index: 2;
+  color: var(--text-3);
+  user-select: none;
+}
+
+/* ---------- Mobile composition ---------- */
+
+@media (max-width: 700px) {
+  .exp-canvas { height: clamp(260px, 40vh, 400px); }
+  .exp-controls { top: 12px; left: 12px; }
+}

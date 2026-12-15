@@ -1,0 +1,36 @@
+/* ============================================================
+   CURSOR — precise dot + lagging ring. Native cursor hidden on
+   desktop only; everything degrades gracefully without it.
+   ============================================================ */
+
+@media (pointer: fine) {
+  body { cursor: none; }
+}
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  pointer-events: none;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.cursor-dot {
+  width: 4px;
+  height: 4px;
+  background: var(--text-0);
+}
+
+.cursor-ring {
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgba(207, 216, 222, 0.5);
+  opacity: 0.55;
+  margin-left: -13px;
+  margin-top: -13px;
+}
+
+.cursor-dot { margin-left: -2px; margin-top: -2px; }
